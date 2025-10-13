@@ -1,0 +1,153 @@
+.dialog-content {
+  min-width: 600px;
+  max-height: 700px;
+  overflow-y: auto;
+}
+
+.subtitle {
+  margin: 0 0 16px 0;
+  color: #666;
+  font-size: 14px;
+}
+
+.warning-message {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background-color: #fff3cd;
+  border: 1px solid #ffeaa7;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  color: #856404;
+
+  mat-icon {
+    margin-right: 8px;
+    color: #ff9800;
+  }
+
+  span {
+    font-size: 14px;
+  }
+}
+
+.filters-section {
+  margin-bottom: 24px;
+  padding: 16px;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e9ecef;
+
+  .filters-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+
+    .search-field {
+      flex: 2;
+    }
+
+    .type-field {
+      flex: 1;
+      min-width: 180px;
+    }
+  }
+
+  .filter-buttons {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #e0e0e0;
+
+    button {
+      min-width: 100px;
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
+}
+
+.assets-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.asset-option {
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+
+  &:hover:not(.disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+  }
+
+  &.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #f5f5f5;
+  }
+
+  mat-card-header {
+    margin-bottom: 12px;
+  }
+
+  mat-icon[mat-card-avatar] {
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  mat-card-content {
+    margin-bottom: 12px;
+
+    mat-chip-set {
+      mat-chip {
+        margin-right: 8px;
+
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+  }
+
+  mat-card-actions {
+    padding-top: 0;
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px 20px;
+  color: #666;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+  }
+
+  h3 {
+    margin: 16px 0 8px 0;
+    font-weight: 400;
+  }
+
+  p {
+    margin: 0;
+    opacity: 0.7;
+    font-size: 14px;
+  }
+}
+
+mat-dialog-actions {
+  padding: 16px 0;
+}

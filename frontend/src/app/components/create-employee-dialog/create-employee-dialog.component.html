@@ -1,0 +1,51 @@
+<h2 mat-dialog-title>Novo Funcionário</h2>
+
+<form [formGroup]="employeeForm" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome Completo</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: João Silva">
+      <mat-error *ngIf="employeeForm.get('name')?.hasError('required')">
+        Nome é obrigatório
+      </mat-error>
+      <mat-error *ngIf="employeeForm.get('name')?.hasError('minlength')">
+        Nome deve ter pelo menos 2 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Email</mat-label>
+      <input matInput formControlName="email" type="email" 
+             placeholder="Ex: joao.silva@empresa.com">
+      <mat-error *ngIf="employeeForm.get('email')?.hasError('required')">
+        Email é obrigatório
+      </mat-error>
+      <mat-error *ngIf="employeeForm.get('email')?.hasError('email')">
+        Email deve ter um formato válido
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>CPF</mat-label>
+      <input matInput formControlName="cpf" 
+             mask="000.000.000-00" 
+             placeholder="000.000.000-00">
+      <mat-error *ngIf="employeeForm.get('cpf')?.hasError('required')">
+        CPF é obrigatório
+      </mat-error>
+      <mat-error *ngIf="employeeForm.get('cpf')?.hasError('cpfInvalid')">
+        CPF deve ter 11 dígitos e não pode ser uma sequência repetida
+      </mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()" [disabled]="loading">
+      Cancelar
+    </button>
+    <button mat-raised-button color="primary" type="submit" 
+            [disabled]="!employeeForm.valid || loading">
+      {{ loading ? 'Criando...' : 'Criar' }}
+    </button>
+  </mat-dialog-actions>
+</form>
