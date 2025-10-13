@@ -16,3 +16,25 @@ mat-toolbar span {
   margin-left: 8px;
   font-weight: 500;
 }
+
+.logo {
+  height: 32px;
+  width: auto;
+  margin-right: 8px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+  
+  span {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+}
