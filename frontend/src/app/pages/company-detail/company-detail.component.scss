@@ -1,0 +1,123 @@
+.company-detail-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.loading-container {
+  display: flex;
+  justify-content: center;
+  padding: 40px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  padding: 24px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+  .back-button {
+    margin-right: 16px;
+  }
+
+  .company-info {
+    h1 {
+      margin: 0;
+      color: #333;
+      font-size: 28px;
+    }
+
+    .cnpj {
+      margin: 4px 0 0 0;
+      color: #666;
+      font-size: 14px;
+    }
+  }
+}
+
+.employees-section {
+  .section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      margin: 0;
+      color: #333;
+
+      mat-icon {
+        margin-right: 8px;
+      }
+    }
+  }
+
+  .employees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 16px;
+  }
+
+  .employee-card {
+    transition: transform 0.2s ease-in-out;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.12);
+    }
+
+    mat-card-header {
+      margin-bottom: 16px;
+    }
+
+    mat-icon[mat-card-avatar] {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .employee-details {
+      margin-bottom: 16px;
+
+      mat-chip-set {
+        mat-chip {
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: #666;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+
+    mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.5;
+    }
+
+    h3 {
+      margin: 16px 0 8px 0;
+      font-weight: 400;
+    }
+
+    p {
+      margin: 0;
+      opacity: 0.7;
+    }
+  }
+}

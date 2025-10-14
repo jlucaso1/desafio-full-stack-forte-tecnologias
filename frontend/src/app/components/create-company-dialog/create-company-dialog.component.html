@@ -1,0 +1,39 @@
+<h2 mat-dialog-title>Nova Empresa</h2>
+
+<form [formGroup]="companyForm" (ngSubmit)="onSubmit()">
+  <mat-dialog-content>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Nome da Empresa</mat-label>
+      <input matInput formControlName="name" placeholder="Ex: Forte Tecnologias LTDA">
+      <mat-error *ngIf="companyForm.get('name')?.hasError('required')">
+        Nome é obrigatório
+      </mat-error>
+      <mat-error *ngIf="companyForm.get('name')?.hasError('minlength')">
+        Nome deve ter pelo menos 2 caracteres
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>CNPJ</mat-label>
+      <input matInput formControlName="cnpj" 
+             mask="00.000.000/0000-00" 
+             placeholder="00.000.000/0000-00">
+      <mat-error *ngIf="companyForm.get('cnpj')?.hasError('required')">
+        CNPJ é obrigatório
+      </mat-error>
+      <mat-error *ngIf="companyForm.get('cnpj')?.hasError('cnpjInvalid')">
+        CNPJ deve ter 14 dígitos e não pode ser uma sequência repetida
+      </mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button type="button" (click)="onCancel()" [disabled]="loading">
+      Cancelar
+    </button>
+    <button mat-raised-button color="primary" type="submit" 
+            [disabled]="!companyForm.valid || loading">
+      {{ loading ? 'Criando...' : 'Criar' }}
+    </button>
+  </mat-dialog-actions>
+</form>

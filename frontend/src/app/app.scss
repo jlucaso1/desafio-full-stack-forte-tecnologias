@@ -1,0 +1,40 @@
+.spacer {
+  flex: 1 1 auto;
+}
+
+.main-content {
+  padding: 20px;
+  min-height: calc(100vh - 64px);
+  background-color: #fafafa;
+}
+
+mat-toolbar {
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+mat-toolbar span {
+  margin-left: 8px;
+  font-weight: 500;
+}
+
+.logo {
+  height: 32px;
+  width: auto;
+  margin-right: 8px;
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: inherit;
+  
+  &:hover {
+    opacity: 0.8;
+  }
+  
+  span {
+    margin-left: 8px;
+    font-weight: 500;
+  }
+}

@@ -1,0 +1,66 @@
+<div class="company-detail-container">
+  <div class="loading-container" *ngIf="loading()">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && company()" class="content">
+    <!-- Header da Empresa -->
+    <div class="header">
+      <button mat-icon-button routerLink="/companies" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="company-info">
+        <h1>{{ company()?.name }}</h1>
+        <p class="cnpj">CNPJ: {{ formatCnpj(company()?.cnpj || '') }}</p>
+      </div>
+    </div>
+
+    <!-- Seção de Funcionários -->
+    <div class="employees-section">
+      <div class="section-header">
+        <h2>
+          <mat-icon>people</mat-icon>
+          Funcionários ({{ employees().length }})
+        </h2>
+        <button mat-raised-button color="primary" (click)="openCreateEmployeeDialog()">
+          <mat-icon>person_add</mat-icon>
+          Novo Funcionário
+        </button>
+      </div>
+
+      <div class="employees-grid" *ngIf="employees().length > 0">
+        <mat-card *ngFor="let employee of employees()" class="employee-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar>person</mat-icon>
+            <mat-card-title>{{ employee.name }}</mat-card-title>
+            <mat-card-subtitle>{{ employee.email }}</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <div class="employee-details">
+              <mat-chip-set>
+                <mat-chip>
+                  <mat-icon matChipAvatar>badge</mat-icon>
+                  {{ formatCpf(employee.cpf) }}
+                </mat-chip>
+              </mat-chip-set>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button mat-button [routerLink]="['/employees', employee.id, 'assets']">
+              <mat-icon>devices</mat-icon>
+              Gerenciar Ativos
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <div *ngIf="employees().length === 0" class="empty-state">
+        <mat-icon>person_add</mat-icon>
+        <h3>Nenhum funcionário cadastrado</h3>
+        <p>Clique em "Novo Funcionário" para adicionar o primeiro funcionário desta empresa</p>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+<div class="employee-assets-container">
+  <div class="loading-container" *ngIf="loading()">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <div *ngIf="!loading() && employee()" class="content">
+    <!-- Header do Funcionário -->
+    <div class="header">
+      <button mat-icon-button [routerLink]="['/companies', employee()?.companyId]" class="back-button">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="employee-info">
+        <h1>{{ employee()?.name }}</h1>
+        <p class="email">{{ employee()?.email }}</p>
+        <p class="company">{{ employee()?.company?.name }}</p>
+      </div>
+    </div>
+
+    <!-- Tabs de Ativos -->
+    <mat-tab-group>
+      <!-- Ativos Associados -->
+      <mat-tab label="Meus Ativos">
+        <div class="tab-content">
+          <div class="section-header">
+            <h2>
+              <mat-icon>devices</mat-icon>
+              Ativos Associados ({{ employeeAssets().length }})
+            </h2>
+            <button mat-raised-button color="primary" (click)="openAssignDialog()">
+              <mat-icon>add</mat-icon>
+              Associar Ativo
+            </button>
+          </div>
+
+          <div class="assets-grid" *ngIf="employeeAssets().length > 0">
+            <mat-card *ngFor="let asset of employeeAssets()" class="asset-card">
+              <mat-card-header>
+                <mat-icon mat-card-avatar 
+                         [style.background-color]="getAssetTypeColor(asset.type)">
+                  {{ getAssetTypeIcon(asset.type) }}
+                </mat-icon>
+                <mat-card-title>{{ asset.name }}</mat-card-title>
+                <mat-card-subtitle>{{ asset.type }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <mat-chip-set>
+                  <mat-chip [style.background-color]="asset.status === AssetStatus.EM_USO ? '#4caf50' : '#ff9800'">
+                    {{ asset.status === AssetStatus.EM_USO ? 'Em Uso' : asset.status }}
+                  </mat-chip>
+                  <mat-chip *ngIf="asset.type === AssetType.NOTEBOOK" color="accent">
+                    <mat-icon matChipAvatar>star</mat-icon>
+                    Notebook Principal
+                  </mat-chip>
+                </mat-chip-set>
+              </mat-card-content>
+
+              <mat-card-actions>
+                <button mat-button color="warn" (click)="unassignAsset(asset)">
+                  <mat-icon>remove_circle</mat-icon>
+                  Desassociar
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+
+          <div *ngIf="employeeAssets().length === 0" class="empty-state">
+            <mat-icon>devices_other</mat-icon>
+            <h3>Nenhum ativo associado</h3>
+            <p>Clique em "Associar Ativo" para começar</p>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Ativos Disponíveis -->
+      <mat-tab label="Disponíveis">
+        <div class="tab-content">
+          <div class="section-header">
+            <h2>
+              <mat-icon>inventory</mat-icon>
+              Ativos Disponíveis ({{ availableAssets().length }})
+            </h2>
+          </div>
+
+          <div class="assets-grid" *ngIf="availableAssets().length > 0">
+            <mat-card *ngFor="let asset of availableAssets()" class="asset-card available">
+              <mat-card-header>
+                <mat-icon mat-card-avatar 
+                         [style.background-color]="getAssetTypeColor(asset.type)">
+                  {{ getAssetTypeIcon(asset.type) }}
+                </mat-icon>
+                <mat-card-title>{{ asset.name }}</mat-card-title>
+                <mat-card-subtitle>{{ asset.type }}</mat-card-subtitle>
+              </mat-card-header>
+
+              <mat-card-content>
+                <mat-chip-set>
+                  <mat-chip color="primary">Disponível</mat-chip>
+                  <mat-chip *ngIf="asset.type === AssetType.NOTEBOOK && hasNotebook()" 
+                           color="warn">
+                    <mat-icon matChipAvatar>warning</mat-icon>
+                    Já possui notebook
+                  </mat-chip>
+                </mat-chip-set>
+              </mat-card-content>
+
+              <mat-card-actions>
+                <button mat-button color="primary" (click)="openAssignDialog()"
+                        [disabled]="asset.type === AssetType.NOTEBOOK && hasNotebook()">
+                  <mat-icon>add_circle</mat-icon>
+                  Associar
+                </button>
+              </mat-card-actions>
+            </mat-card>
+          </div>
+
+          <div *ngIf="availableAssets().length === 0" class="empty-state">
+            <mat-icon>inventory_2</mat-icon>
+            <h3>Nenhum ativo disponível</h3>
+            <p>Todos os ativos estão em uso ou em manutenção</p>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+  </div>
+</div>
