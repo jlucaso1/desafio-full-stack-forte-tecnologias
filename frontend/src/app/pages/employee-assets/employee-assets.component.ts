@@ -15,6 +15,7 @@ import { Asset, AssetType, AssetStatus } from '../../models/asset.model';
 import { EmployeeService } from '../../services/employee.service';
 import { AssetService } from '../../services/asset.service';
 import { AssignAssetDialogComponent } from '../../components/assign-asset-dialog/assign-asset-dialog.component';
+import { ConfirmationDialogComponent, ConfirmationDialogData } from '../../components/confirmation-dialog/confirmation-dialog.component';
 
 @Component({
   selector: 'app-employee-assets',
@@ -92,7 +93,10 @@ export class EmployeeAssetsComponent implements OnInit {
 
   openAssignDialog() {
     const dialogRef = this.dialog.open(AssignAssetDialogComponent, {
-      width: '600px',
+      width: '80vw',
+      height: '80vh',
+      maxWidth: '80vw',
+      maxHeight: '80vh',
       data: { 
         employeeId: this.employeeId,
         availableAssets: this.availableAssets(),
@@ -109,22 +113,42 @@ export class EmployeeAssetsComponent implements OnInit {
   }
 
   unassignAsset(asset: Asset) {
-    if (confirm(`Deseja realmente desassociar o ativo "${asset.name}"?`)) {
-      this.assetService.unassign(asset.id).subscribe({
-        next: () => {
-          this.snackBar.open('Ativo desassociado com sucesso!', 'Fechar', {
-            duration: 3000
-          });
-          this.loadEmployeeAssets();
-          this.loadAvailableAssets();
-        },
-        error: (error) => {
-          this.snackBar.open(`Erro ao desassociar ativo: ${error}`, 'Fechar', {
-            duration: 5000
-          });
-        }
-      });
-    }
+    const dialogData: ConfirmationDialogData = {
+      title: 'Desassociar Ativo',
+      message: `Deseja realmente desassociar o ativo "${asset.name}" do funcionário ${this.employee()?.name}?`,
+      confirmText: 'Desassociar',
+      cancelText: 'Cancelar',
+      type: 'warning',
+      icon: 'link_off'
+    };
+
+    const dialogRef = this.dialog.open(ConfirmationDialogComponent, {
+      width: '450px',
+      data: dialogData
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      if (result) {
+        this.performUnassign(asset);
+      }
+    });
+  }
+
+  private performUnassign(asset: Asset) {
+    this.assetService.unassign(asset.id).subscribe({
+      next: () => {
+        this.snackBar.open('Ativo desassociado com sucesso!', 'Fechar', {
+          duration: 3000
+        });
+        this.loadEmployeeAssets();
+        this.loadAvailableAssets();
+      },
+      error: (error) => {
+        this.snackBar.open(`Erro ao desassociar ativo: ${error}`, 'Fechar', {
+          duration: 5000
+        });
+      }
+    });
   }
 
   getAssetTypeIcon(type: AssetType): string {
